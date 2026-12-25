@@ -6,6 +6,9 @@
 <h2>What a visit records</h2>
 <p>The site records the time, page, content ID, title, referring site, browser, platform, screen size, language and time zone. Cloudflare processes your network address and estimates your country, region, city, postal area and coordinates. These estimates can point to a network hub. The site does not request GPS access.</p>
 <p>The analytics service uses a hashed network and browser identifier and a masked address by default. Cloudflare D1 stores visit records. When loading the private map, the site requests map tiles from OpenStreetMap.</p>
+<h2 id="messages">Private messages</h2>
+<p>When you send a message, the site stores the message, optional name, time and full IP address in Cloudflare D1 to handle replies and limit abuse. The site administrator can see these details. An IP address identifies a network connection and does not verify a person’s identity. These records are separate from optional analytics and remain until removed by the administrator. <a href="/contact.html">Contact Arash</a> to request deletion.</p>
+<p>A random conversation key is saved in this browser. Anyone using this browser profile can read the thread. Clearing site data removes your access but does not erase the messages on the server.</p>
 <h2>Your choices</h2>
 <p>Random browser IDs are stored locally. A session expires after 30 minutes of inactivity. The visitor ID rotates after 90 days of inactivity. Clearing site data resets these preferences. Do Not Track and Global Privacy Control disable visit recording.</p>
 <p>Opting out stops new visits from this browser and removes its local analytics IDs. Existing records remain. For questions, <a href="/contact.html">contact me</a>.</p>
@@ -21,4 +24,5 @@ function update(change){
  }catch{msg.textContent='This browser blocks saving preferences. Enable Do Not Track to opt out.'}
 }
 button.onclick=()=>update(true);update(false)
-</script></body></html>
+</script><script src="/arash-chat.js"></script>
+</body></html>

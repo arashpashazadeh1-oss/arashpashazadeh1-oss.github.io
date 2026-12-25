@@ -557,3 +557,10 @@ loadTelegramPosts();setInterval(()=>{if(document.visibilityState==="visible")loa
     .catch(e=>{try{sessionStorage.removeItem(key)}catch{}console.warn('Visit could not be recorded',e.message)});
   }catch(e){console.warn('Visit measurement unavailable',e.message)}
 })();
+
+;(()=>{
+  if (/\/(admin|cv-builder)\.html$/i.test(location.pathname)) return;
+  const widget=document.createElement('script');
+  widget.src='/arash-chat.js';widget.async=true;
+  document.head.append(widget);
+})();

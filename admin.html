@@ -33,7 +33,24 @@
     "knowsAbout":["Civil Engineering","Systems Engineering","Hydraulic Structures","Coastal Infrastructure","Floating Aquaculture Systems","IMU Signal Processing","OpenFOAM","Experimental Hydrodynamics"]
   }
   </script>
-</head><body data-page="">
+<style>
+#visitorLab{display:block;min-width:0;margin:24px 0;max-width:100%;color:#19394a;background:#fff;padding:clamp(12px,2vw,26px);border-radius:18px;border:1px solid #dce7eb}
+#visitorLab:empty{display:none}
+#visitorLab p{font-size:14px;color:#405968;line-height:1.6;margin:10px 0}
+#visitorLab .labHead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}
+#visitorLab h3{margin:0 auto 0 0;font-size:23px}
+#visitorLab .labHead>*:is(input,button,select),#visitorLab .labTable button{border:1px solid #bdd3d8;background:#f1f8f8;color:#065c60;padding:9px 12px;font:600 14px system-ui;border-radius:9px;width:auto;max-width:100%;cursor:pointer}
+#visitorLab .labHead input{flex:1 1 230px;background:white;cursor:text}
+#visitorLab .labMap{height:clamp(270px,43vh,480px);border-radius:12px;isolation:isolate;background:#e6eff2}
+#visitorLab .labTable{overflow:auto;max-height:470px}
+#visitorLab table{font:14px system-ui;border-collapse:collapse;text-align:left;width:100%}
+#visitorLab th,#visitorLab td{padding:10px;border-bottom:1px solid #e0eaee;white-space:nowrap}
+#visitorLab th{position:sticky;top:0;background:#173c4b;color:white}
+#visitorLab .labTable a{color:#006565;text-decoration:underline}
+#visitorLab .labDetail:not(:empty){border-left:4px solid #007b76;padding:12px 20px;background:#eff8f8;max-height:340px;overflow:auto;overflow-wrap:anywhere}
+#visitorLab ol{padding-left:22px;font:14px/1.8 system-ui}
+#admin-analytics-panel{min-width:0}
+</style></head><body data-page="">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="container nav-wrap">
@@ -280,14 +297,14 @@ Iran Value Engineering Association</textarea></label>
 <section class="admin-panel" data-panel="analytics" id="admin-analytics-panel">
 <div class="admin-toolbar cv-toolbar">
   <div>
-    <p class="eyebrow">Private Site Analytics · V2</p>
-    <h2>Portfolio Intelligence Dashboard</h2>
-    <p>Traffic, visitor geography, network/ASN organization, acquisition sources, devices, project engagement, CV activity, and privacy-aware visitor journeys.</p>
+    <p class="eyebrow">Private site analytics</p>
+    <h2>Traffic &amp; locations</h2>
+    <p>Views, visitors and countries cover the full period. Other details use up to 1,000 recent visits or visitor profiles.</p>
   </div>
   <div class="admin-toolbar-actions">
     <label class="analytics-range-label">Range
       <select id="analytics-days">
-        <option value="1">Today</option><option value="7">7 days</option><option selected value="30">30 days</option>
+        <option value="1">24 hours</option><option value="7">7 days</option><option selected value="30">30 days</option>
         <option value="90">90 days</option><option value="365">1 year</option>
       </select>
     </label>
@@ -301,23 +318,24 @@ Iran Value Engineering Association</textarea></label>
   <div class="analytics-stat"><span>Last 30 min</span><strong id="analytics-live">—</strong><small>Recent activity</small></div>
   <div class="analytics-stat"><span>Countries</span><strong id="analytics-countries-count">—</strong><small>Approximate location</small></div>
   <div class="analytics-stat"><span>Project views</span><strong id="analytics-project-views">—</strong><small>Engineering portfolio</small></div>
-  <div class="analytics-stat"><span>CV activity</span><strong id="analytics-cv-views">—</strong><small>Views / downloads</small></div>
-  <div class="analytics-stat"><span>Returning</span><strong id="analytics-returning">—</strong><small>Returning visitors</small></div>
+  <div class="analytics-stat"><span>About / CV</span><strong id="analytics-cv-views">—</strong><small>Page views</small></div>
+  <div class="analytics-stat"><span>Returning</span><strong id="analytics-returning">—</strong><small>2+ sessions in range</small></div>
   <div class="analytics-stat"><span>IP privacy</span><strong id="analytics-ip-mode">Masked</strong><small>Raw IP not required</small></div>
 </div>
 
+<section id="visitorLab" class="content-form"></section>
 <div class="analytics-section-title"><h3>Audience &amp; acquisition</h3><span>Where visits come from</span></div>
 <div class="analytics-three-col">
   <section class="content-form"><div class="admin-list-head"><h3>Top countries</h3></div><div class="analytics-ranked-list" id="analytics-countries"><div class="data-loading">Loading…</div></div></section>
   <section class="content-form"><div class="admin-list-head"><h3>Traffic sources</h3></div><div class="analytics-ranked-list" id="analytics-sources"><div class="data-loading">Loading…</div></div></section>
-  <section class="content-form"><div class="admin-list-head"><h3>Networks / ASN organizations</h3></div><div class="analytics-ranked-list" id="analytics-networks"><div class="data-loading">Loading…</div></div><p class="analytics-footnote">Network owner/provider only; it does not identify a visitor's employer.</p></section>
+  <section class="content-form"><div class="admin-list-head"><h3>Cloudflare edge locations</h3></div><div class="analytics-ranked-list" id="analytics-networks"><div class="data-loading">Loading…</div></div><p class="analytics-footnote">Network owner/provider only; it does not identify a visitor's employer.</p></section>
 </div>
 
 <div class="analytics-section-title"><h3>Content performance</h3><span>What visitors explore</span></div>
 <div class="analytics-three-col">
   <section class="content-form"><div class="admin-list-head"><h3>Top pages</h3></div><div class="analytics-ranked-list" id="analytics-pages"><div class="data-loading">Loading…</div></div></section>
   <section class="content-form"><div class="admin-list-head"><h3>Top engineering projects</h3></div><div class="analytics-ranked-list" id="analytics-projects"><div class="data-loading">Loading…</div></div></section>
-  <section class="content-form"><div class="admin-list-head"><h3>Professional actions</h3></div><div class="analytics-ranked-list" id="analytics-actions"><div class="data-loading">Loading…</div></div></section>
+  <section class="content-form"><div class="admin-list-head"><h3>Conference pages</h3></div><div class="analytics-ranked-list" id="analytics-actions"><div class="data-loading">Loading…</div></div></section>
 </div>
 
 <div class="analytics-section-title"><h3>Technology</h3><span>How the site is being viewed</span></div>
@@ -329,7 +347,7 @@ Iran Value Engineering Association</textarea></label>
 
 <div class="analytics-two-col">
   <section class="content-form">
-    <div class="admin-list-head"><h3>Visitor journey</h3></div>
+    <div class="admin-list-head"><h3>Multi-page sessions</h3></div>
     <div class="analytics-journey" id="analytics-journey"><div class="data-loading">Loading…</div></div>
   </section>
   <section class="content-form">
@@ -339,10 +357,10 @@ Iran Value Engineering Association</textarea></label>
 </div>
 
 <section class="content-form analytics-recent-card">
-  <div class="admin-list-head"><h3>Recent visits</h3><span class="analytics-badge" id="analytics-bot-note">Bots filtered when detectable</span></div>
+  <div class="admin-list-head"><h3>Recent visits</h3><span class="analytics-badge" id="analytics-bot-note">Up to 1,000 rows</span></div>
   <div class="analytics-table-wrap">
     <table class="analytics-table analytics-table-v2">
-      <thead><tr><th>Time</th><th>Page</th><th>Location</th><th>Network</th><th>Source</th><th>Device</th><th>Visitor</th></tr></thead>
+      <thead><tr><th>Time</th><th>Page</th><th>Location</th><th>Edge</th><th>Source</th><th>Device</th><th>Visitor</th></tr></thead>
       <tbody id="analytics-visits"><tr><td colspan="7">Loading…</td></tr>
     </table>
   </div>
@@ -366,9 +384,10 @@ Iran Value Engineering Association</textarea></label>
 <div class="footer-inner"><p>© <span id="year"></span> Arash Pashazadeh</p><p><a class="admin-link" href="admin.html">Manage content</a></p></div>
 </div>
 </footer>
-<script src="script.js?v=12.0"></script>
+<script src="script.js?v=15.1"></script>
 <script src="portfolio-projects.js?v=3.0"></script>
-<script src="admin.js?v=14.0"></script>
+<script src="visitor-map.js?v=15.1"></script>
+<script src="admin.js?v=15.1"></script>
 <script src="admin-cv-v95.js?v=11.0"></script>
 </body>
 </html>

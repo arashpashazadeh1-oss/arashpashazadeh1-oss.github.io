@@ -89,7 +89,7 @@ const history=[
 ['2025 – Present','Systems Engineering · University of South Alabama','Ph.D. student in Mobile, Alabama. Research includes floating oyster farm infrastructure in the northern Gulf of Mexico.'],
 ['2024','Sebzor Hydropower · TGEM','Performed structural analysis and design of the powerhouse and hydraulic structures for the Sebzor Hydropower Project in Tajikistan, including the intake and diversion weir.'],
 ['2018 – 2024','Abvarzan Consulting Engineers','Specialized in structural engineering and the design of hydraulic structures for water supply and irrigation systems in Iran, including pumping stations, reservoirs and diversion dams.'],
-['2015 – 2018','Water Engineering · Razi University','M.Sc. in Water Engineering and Hydraulic Structures. Thesis on flow routing in multi-branch systems.'],
+['2015 – 2018','Water Engineering · Razi University','M.Sc. in Water Engineering and Hydraulic Structures. Developed Muskingum models for flood routing in multi-branch river systems under the supervision of Dr. Mitra Javan in Kermanshah, Iran.'],
 ['2014 – 2020','Arman Pei Alborz Consulting Engineers','Part-time design engineer working on buildings and municipal water networks.'],
 ['2010 – 2014','Civil Engineering · Kurdistan University','B.Sc. in Civil Engineering, Iran.']];
 for(const [date,title,body] of history){

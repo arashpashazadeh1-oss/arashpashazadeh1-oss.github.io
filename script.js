@@ -1,5 +1,3 @@
-// Enable only after completing analytics-server/SETUP.md
-const ANALYTICS_V3_ENABLED = true;
 const API_BASE = "https://arash-api.arash-pashazadeh1.workers.dev";
 const TELEGRAM_API_URL = `${API_BASE}/posts`;
 const TELEGRAM_MEDIA_URL = `${API_BASE}/media`;
@@ -520,61 +518,42 @@ loadTelegramPosts();setInterval(()=>{if(document.visibilityState==="visible")loa
 // Public pages send a lightweight page-view event to the existing Cloudflare Worker.
 // The Worker derives location from Cloudflare and masks the visitor IP by default.
 // Raw IP storage is only enabled when ANALYTICS_STORE_RAW_IP=true is configured in Worker settings.
-function trackSiteVisit(){
-  try{
-    const path=`${location.pathname}${location.search}`;
-    if(
-      location.protocol==="file:" ||
-      /(?:^|\/)(admin|cv-builder)\.html$/i.test(location.pathname) ||
-      (navigator.doNotTrack==="1" || localStorage.getItem("arash_analytics_owner")==="1")
-    ) return;
-
-    const key=`arash_visit_${path}`;
-    const now=Date.now();
-    const previous=Number(sessionStorage.getItem(key)||0);
-    if(previous && now-previous<30000) return;
-    sessionStorage.setItem(key,String(now));
-
-    fetch(`${API_BASE}/${ANALYTICS_V3_ENABLED ? "track-v3" : "track"}`,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      keepalive:true,
-      body:JSON.stringify({
-        path,
-        title:document.title,
-        referrer:document.referrer||"",
-        language:navigator.language||""
-      })
-    }).catch(()=>{});
-  }catch{}
-}
-trackSiteVisit();
-
-
-// =====================================================
-// ANALYTICS V2 — PROFESSIONAL ENGAGEMENT EVENTS
-// =====================================================
-function trackPortfolioEvent(eventType, details={}){
-  try{
-    if(location.protocol==="file:" || (navigator.doNotTrack==="1" || localStorage.getItem("arash_analytics_owner")==="1")) return;
-    fetch(`${API_BASE}/${ANALYTICS_V3_ENABLED ? "track-event-v3" : "track-event"}`,{
-      method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,
-      body:JSON.stringify({
-        event_type:eventType,path:`${location.pathname}${location.search}`,
-        title:document.title,referrer:document.referrer||"",language:navigator.language||"",
-        screen_width:window.screen?.width||null,screen_height:window.screen?.height||null,
-        ...details
-      })
-    }).catch(()=>{});
-  }catch{}
-}
-document.addEventListener("click",e=>{
-  const a=e.target.closest("a"); if(!a)return;
-  const href=a.getAttribute("href")||""; const label=(a.textContent||"").trim().slice(0,120);
-  if(/Arash-Pashazadeh.*CV|about\.html|profile\/download/i.test(href)) trackPortfolioEvent("cv_activity",{target:href,label});
-  else if(/linkedin\.com/i.test(href)) trackPortfolioEvent("professional_link",{target:"LinkedIn",label});
-  else if(/scholar\.google/i.test(href)) trackPortfolioEvent("professional_link",{target:"Google Scholar",label});
-  else if(/github\.com/i.test(href)) trackPortfolioEvent("professional_link",{target:"GitHub",label});
-  else if(/project\.html|projects\.html/i.test(href)) trackPortfolioEvent("project_click",{target:href,label});
-  else if(/^https?:\/\//i.test(href) && !href.includes(location.hostname)) trackPortfolioEvent("outbound_click",{target:href,label});
-},{passive:true});
+/* Anonymous browser identifiers. No GPS, raw IP or arbitrary URL queries. */
+(() => {
+  try {
+    if (/\/(admin|cv-builder|privacy)\.html$/i.test(location.pathname)) return;
+    const footer=document.querySelector('footer .footer-inner,footer');
+    if(footer&&!footer.querySelector('a[href$="privacy.html"]')){
+      const link=document.createElement('a');
+      link.href='/privacy.html'; link.textContent='Privacy & analytics'; footer.append(link);
+    }
+    if(!/^https?:$/.test(location.protocol)||navigator.doNotTrack==='1'||navigator.globalPrivacyControl) return;
+    const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
+    const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+    if(read('arash_analytics_owner')==='1'||read('ap_opt_out')==='1') return;
+    const now=Date.now(), pathURL=new URL(location.href);
+    const id=pathURL.searchParams.get('id');
+    const path=pathURL.pathname+(id&&/^[\w-]{1,120}$/.test(id)?'?id='+id:'');
+    const key='arash_visit_'+path;
+    try{if(now-Number(sessionStorage.getItem(key)||0)<30000)return}catch{}
+    function token(prefix){
+      const bytes=crypto.getRandomValues(new Uint8Array(16));
+      return prefix+'_'+Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('');
+    }
+    const last=Number(read('ap_active')), age=now-last;
+    const visitor=age>=0&&age<90*86400000&&read('ap_visitor')||token('v');
+    const session=age>=0&&age<1800000&&read('ap_session')||token('s');
+    save('ap_visitor',visitor);save('ap_session',session);save('ap_active',String(now));
+    let referrer='';
+    try{const r=new URL(document.referrer);referrer=r.origin+(r.origin===location.origin?r.pathname:'/')}catch{}
+    const payload={path,title:document.title,referrer,language:navigator.language,
+      browser_timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,
+      platform:navigator.userAgentData?.platform||navigator.platform||'',
+      screen_width:screen.width,screen_height:screen.height,visitor_id:visitor,session_id:session};
+    try{sessionStorage.setItem(key,String(now))}catch{}
+    fetch(API_BASE+'/track',{method:'POST',headers:{'Content-Type':'application/json'},
+      credentials:'omit',referrerPolicy:'origin',keepalive:true,body:JSON.stringify(payload)})
+    .then(async r=>{if(!r.ok||!(await r.json()).ok)throw Error('HTTP '+r.status)})
+    .catch(e=>{try{sessionStorage.removeItem(key)}catch{}console.warn('Visit could not be recorded',e.message)});
+  }catch(e){console.warn('Visit measurement unavailable',e.message)}
+})();

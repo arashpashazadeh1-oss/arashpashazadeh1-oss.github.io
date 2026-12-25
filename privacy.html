@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy &amp; analytics | Arash Pashazadeh</title>
+<style>body{margin:8vh auto;padding:0 6%;max-width:640px;font:17px/1.65 system-ui;color:#132e42}a{color:#006860}h1{line-height:1.15}h2{font-size:1.2em;margin-top:2em}button{padding:13px 18px;border:none;border-radius:8px;background:#006860;color:white;cursor:pointer;font:inherit}</style></head>
+<body><a href="/">← Arash Pashazadeh</a><h1>Privacy &amp; analytics</h1>
+<p>I use traffic statistics to see which projects, publications and research visitors read. The dashboard is private.</p>
+<h2>What a visit records</h2>
+<p>The site records the time, page, content ID, title, referring site, browser, platform, screen size, language and time zone. Cloudflare processes your network address and estimates your country, region, city, postal area and coordinates. These estimates can point to a network hub. The site does not request GPS access.</p>
+<p>The analytics service uses a hashed network and browser identifier and a masked address by default. Cloudflare D1 stores visit records. When loading the private map, the site requests map tiles from OpenStreetMap.</p>
+<h2>Your choices</h2>
+<p>Random browser IDs are stored locally. A session expires after 30 minutes of inactivity. The visitor ID rotates after 90 days of inactivity. Clearing site data resets these preferences. Do Not Track and Global Privacy Control disable visit recording.</p>
+<p>Opting out stops new visits from this browser and removes its local analytics IDs. Existing records remain. For questions, <a href="/contact.html">contact me</a>.</p>
+<button id="choice" type="button">Change preference</button><p role="status" id="status"></p>
+<script>
+const button=document.getElementById('choice'),msg=document.getElementById('status');
+function update(change){
+ try{
+ let off=localStorage.getItem('ap_opt_out')==='1';
+ if(change){off=!off;localStorage.setItem('ap_opt_out',off?'1':'0');if(off)for(const k of ['ap_visitor','ap_session','ap_active'])localStorage.removeItem(k)}
+ button.textContent=off?'Allow analytics':'Opt out of analytics';
+ msg.textContent=off||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||localStorage.getItem('arash_analytics_owner')==='1'?'Analytics disabled on this browser.':'Analytics enabled on this browser.';
+ }catch{msg.textContent='This browser blocks saving preferences. Enable Do Not Track to opt out.'}
+}
+button.onclick=()=>update(true);update(false)
+</script></body></html>
